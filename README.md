@@ -7,9 +7,8 @@ server, no paid services.
 The exercise library comes from the [MoveKit Open Exercise Database](https://movekit-dev.github.io/exercise-database/)
 (exercise metadata by [MoveKit](https://movekit.com), licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)).
 
-> **Status: v0.1, not yet built.** The code was written without access to a Mac, so it has not been
-> compiled in Xcode yet. Expect a few small compile fixes on the first build. The included GitHub
-> Actions workflow builds and tests it on a macOS runner.
+> **Status: v0.1, early.** It builds with Xcode 16.4 and its unit tests pass on GitHub's macOS runner.
+> The screens have not been tested by hand on a simulator or iPhone yet, so expect some rough edges.
 
 ## Features
 
