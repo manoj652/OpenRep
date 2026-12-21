@@ -27,6 +27,12 @@ final class WorkoutTests: XCTestCase {
         XCTAssertNil(NumberField.parse("abc"))
     }
 
+    func testCountedUsesSingularForOne() {
+        XCTAssertEqual(0.counted("set"), "0 sets")
+        XCTAssertEqual(1.counted("set"), "1 set")
+        XCTAssertEqual(2.counted("rep"), "2 reps")
+    }
+
     func testFinishDropsUnfinishedSetsAndPrefillsNextTime() throws {
         let squat = PreviewData.exercises[0]
         let first = WorkoutActions.startWorkout(in: context)

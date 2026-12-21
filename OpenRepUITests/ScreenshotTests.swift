@@ -53,6 +53,13 @@ final class ScreenshotTests: XCTestCase {
         waitFor(app.buttons["Mark set 2 done"].firstMatch).tap()
         waitFor(app.staticTexts["Rest"])
         capture("live-workout")
+
+        // Not in the README; there to check the picker's colours.
+        app.swipeUp()
+        waitFor(app.buttons["Add exercises"]).tap()
+        waitFor(app.navigationBars["Add exercises"])
+        waitFor(app.cells.element(boundBy: 3), timeout: 60)
+        capture("exercise-picker")
     }
 
     func testHistory() {

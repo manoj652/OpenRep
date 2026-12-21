@@ -66,7 +66,7 @@ struct FilterSheet: View {
                         }
                     } label: {
                         HStack {
-                            Text(capitalize ? value.capitalized : value).foregroundStyle(.primary)
+                            Text(capitalize ? value.capitalized : value).foregroundStyle(Color.primary)
                             Spacer()
                             if selection.wrappedValue.contains(value) {
                                 Image(systemName: "checkmark").foregroundStyle(Color.accentColor)

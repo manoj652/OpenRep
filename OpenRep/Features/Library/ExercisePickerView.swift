@@ -24,7 +24,7 @@ struct ExercisePickerView: View {
                 } label: {
                     HStack {
                         ExerciseRow(exercise: exercise, isFavorite: favorites.contains(exercise.id))
-                            .foregroundStyle(.primary)
+                            .foregroundStyle(Color.primary)
                         Image(systemName: isSelected(exercise) ? "checkmark.circle.fill" : "circle")
                             .foregroundStyle(isSelected(exercise) ? Color.accentColor : .secondary)
                             .imageScale(.large)

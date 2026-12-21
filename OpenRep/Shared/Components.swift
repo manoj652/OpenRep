@@ -130,6 +130,13 @@ struct DifficultyBadge: View {
     }
 }
 
+extension Int {
+    /// "1 set", "3 sets". For nouns that take a plain "s".
+    func counted(_ noun: String) -> String {
+        "\(self) \(noun)\(self == 1 ? "" : "s")"
+    }
+}
+
 extension TimeInterval {
     /// "4:05" or "1:02:09".
     var clockText: String {

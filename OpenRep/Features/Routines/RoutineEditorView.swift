@@ -40,10 +40,10 @@ struct RoutineEditorView: View {
                         VStack(alignment: .leading, spacing: 8) {
                             Text(item.exerciseName).font(.body.weight(.medium))
                             HStack {
-                                Stepper("\(item.sets) sets", value: $item.sets, in: 1...10)
+                                Stepper(item.sets.counted("set"), value: $item.sets, in: 1...10)
                             }
                             HStack {
-                                Stepper("\(item.reps) reps", value: $item.reps, in: 1...50)
+                                Stepper(item.reps.counted("rep"), value: $item.reps, in: 1...50)
                             }
                         }
                         .padding(.vertical, 2)

@@ -33,9 +33,9 @@ struct HistoryView: View {
         return List {
             Section {
                 HStack(spacing: 24) {
-                    stat("This week", value: "\(thisWeek?.workouts ?? 0)", caption: "workouts")
+                    stat("This week", value: "\(thisWeek?.workouts ?? 0)", caption: thisWeek?.workouts == 1 ? "workout" : "workouts")
                     stat("Volume", value: unit.formatVolume(kg: thisWeek?.volumeKg ?? 0), caption: "this week")
-                    stat("All time", value: "\(workouts.count)", caption: "workouts")
+                    stat("All time", value: "\(workouts.count)", caption: workouts.count == 1 ? "workout" : "workouts")
                 }
                 Chart(weeks) { week in
                     BarMark(
@@ -105,7 +105,7 @@ private struct WorkoutRow: View {
                     .font(.caption)
                     .foregroundStyle(.secondary)
             }
-            Text("\(workout.duration.shortDurationText) · \(WorkoutStats.completedSetCount(workout)) sets · \(unit.formatVolume(kg: WorkoutStats.volumeKg(workout)))")
+            Text("\(workout.duration.shortDurationText) · \(WorkoutStats.completedSetCount(workout).counted("set")) · \(unit.formatVolume(kg: WorkoutStats.volumeKg(workout)))")
                 .font(.caption)
                 .foregroundStyle(.secondary)
             Text(workout.orderedEntries.map(\.exerciseName).joined(separator: ", "))

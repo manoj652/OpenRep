@@ -24,7 +24,7 @@ struct ActiveWorkoutView: View {
                 TimelineView(.periodic(from: workout.startedAt, by: 1)) { timeline in
                     HStack(spacing: 16) {
                         Label(timeline.date.timeIntervalSince(workout.startedAt).clockText, systemImage: "timer")
-                        Label("\(WorkoutStats.completedSetCount(workout)) sets", systemImage: "checkmark.circle")
+                        Label(WorkoutStats.completedSetCount(workout).counted("set"), systemImage: "checkmark.circle")
                         Label(unit.formatVolume(kg: WorkoutStats.volumeKg(workout)), systemImage: "scalemass")
                     }
                     .font(.subheadline.monospacedDigit())
@@ -169,7 +169,7 @@ private struct EntrySection: View {
                 VStack(alignment: .leading, spacing: 1) {
                     Text(entry.exerciseName)
                         .font(.headline)
-                        .foregroundStyle(.primary)
+                        .foregroundStyle(Color.primary)
                     if let muscle = entry.primaryMuscle {
                         Text(muscle).font(.caption)
                     }
