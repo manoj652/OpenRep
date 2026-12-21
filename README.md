@@ -85,7 +85,7 @@ unit conversion, 1-rep max estimates and the workout flow (finish, pre-fill from
 ### Retake the screenshots
 
 Run the **Screenshots** workflow from the repo's Actions tab, download its `screenshots` artifact and copy
-the images to `docs/screenshots`. It runs the `OpenRepScreenshots` scheme, which starts a debug build with
+the images the README uses to `docs/screenshots`. It runs the `OpenRepScreenshots` scheme, which starts a debug build with
 `-demoData`: sample workouts kept in memory only, so nothing saved on the device is touched.
 
 ## Project layout
