@@ -52,7 +52,7 @@ struct FilterSheet: View {
         values: [String],
         selection: Binding<Set<String>>,
         capitalize: Bool = false,
-        @ViewBuilder extra: () -> Extra
+        @ViewBuilder extra: @escaping () -> Extra
     ) -> some View {
         Section {
             DisclosureGroup {
