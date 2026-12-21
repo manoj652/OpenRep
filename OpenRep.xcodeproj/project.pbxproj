@@ -14,11 +14,19 @@
 			remoteGlobalIDString = FCFD7FE8C30378C8628C51FA;
 			remoteInfo = OpenRep;
 		};
+		0BE49546827473A2701F66C5 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 4A3A3172FDE6BDE71DD58FDA /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = FCFD7FE8C30378C8628C51FA;
+			remoteInfo = OpenRep;
+		};
 /* End PBXContainerItemProxy section */
 
 /* Begin PBXFileReference section */
 		3E975994A6F3631987E6F88B /* OpenRep.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = OpenRep.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		07E974C3A8B24FF72396EA1E /* OpenRepTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = OpenRepTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		AFEEAE5573DA61A2B247E3D9 /* OpenRepUITests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = OpenRepUITests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 /* End PBXFileReference section */
 
 /* Begin PBXFileSystemSynchronizedRootGroup section */
@@ -30,6 +38,11 @@
 		79379ABD4197B96E245A418B /* OpenRepTests */ = {
 			isa = PBXFileSystemSynchronizedRootGroup;
 			path = OpenRepTests;
+			sourceTree = "<group>";
+		};
+		521ADF5EF3D62F4659AEADEA /* OpenRepUITests */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			path = OpenRepUITests;
 			sourceTree = "<group>";
 		};
 /* End PBXFileSystemSynchronizedRootGroup section */
@@ -49,6 +62,13 @@
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
+		F253A4B1491BC9E57E51DA07 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 /* End PBXFrameworksBuildPhase section */
 
 /* Begin PBXGroup section */
@@ -57,6 +77,7 @@
 			children = (
 				EBDD5A45E43DFDFEB26E7F65 /* OpenRep */,
 				79379ABD4197B96E245A418B /* OpenRepTests */,
+				521ADF5EF3D62F4659AEADEA /* OpenRepUITests */,
 				4F1DD719EF1D1339807AEFA1 /* Products */,
 			);
 			sourceTree = "<group>";
@@ -66,6 +87,7 @@
 			children = (
 				3E975994A6F3631987E6F88B /* OpenRep.app */,
 				07E974C3A8B24FF72396EA1E /* OpenRepTests.xctest */,
+				AFEEAE5573DA61A2B247E3D9 /* OpenRepUITests.xctest */,
 			);
 			name = Products;
 			sourceTree = "<group>";
@@ -118,6 +140,29 @@
 			productReference = 07E974C3A8B24FF72396EA1E /* OpenRepTests.xctest */;
 			productType = "com.apple.product-type.bundle.unit-test";
 		};
+		DB5EAE059EB5E638A66920A5 /* OpenRepUITests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 6C7153D06CBF70B878B8479F /* Build configuration list for PBXNativeTarget "OpenRepUITests" */;
+			buildPhases = (
+				D9A42493A233FFB725650732 /* Sources */,
+				F253A4B1491BC9E57E51DA07 /* Frameworks */,
+				97CF8FD0C159A2912BBAF32F /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				4A9E14D52635CB882FA75119 /* PBXTargetDependency */,
+			);
+			fileSystemSynchronizedGroups = (
+				521ADF5EF3D62F4659AEADEA /* OpenRepUITests */,
+			);
+			name = OpenRepUITests;
+			packageProductDependencies = (
+			);
+			productName = OpenRepUITests;
+			productReference = AFEEAE5573DA61A2B247E3D9 /* OpenRepUITests.xctest */;
+			productType = "com.apple.product-type.bundle.ui-testing";
+		};
 /* End PBXNativeTarget section */
 
 /* Begin PBXProject section */
@@ -132,6 +177,10 @@
 						CreatedOnToolsVersion = 16.0;
 					};
 					3A9BF9DBC32BCDAB600C826A = {
+						CreatedOnToolsVersion = 16.0;
+						TestTargetID = FCFD7FE8C30378C8628C51FA;
+					};
+					DB5EAE059EB5E638A66920A5 = {
 						CreatedOnToolsVersion = 16.0;
 						TestTargetID = FCFD7FE8C30378C8628C51FA;
 					};
@@ -153,6 +202,7 @@
 			targets = (
 				FCFD7FE8C30378C8628C51FA /* OpenRep */,
 				3A9BF9DBC32BCDAB600C826A /* OpenRepTests */,
+				DB5EAE059EB5E638A66920A5 /* OpenRepUITests */,
 			);
 		};
 /* End PBXProject section */
@@ -166,6 +216,13 @@
 			runOnlyForDeploymentPostprocessing = 0;
 		};
 		11A2DD417DA86949E599E9FD /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		97CF8FD0C159A2912BBAF32F /* Resources */ = {
 			isa = PBXResourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
@@ -189,6 +246,13 @@
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
+		D9A42493A233FFB725650732 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 /* End PBXSourcesBuildPhase section */
 
 /* Begin PBXTargetDependency section */
@@ -196,6 +260,11 @@
 			isa = PBXTargetDependency;
 			target = FCFD7FE8C30378C8628C51FA /* OpenRep */;
 			targetProxy = ECAB4CAB103754C83748CBDE /* PBXContainerItemProxy */;
+		};
+		4A9E14D52635CB882FA75119 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = FCFD7FE8C30378C8628C51FA /* OpenRep */;
+			targetProxy = 0BE49546827473A2701F66C5 /* PBXContainerItemProxy */;
 		};
 /* End PBXTargetDependency section */
 
@@ -355,6 +424,38 @@
 			};
 			name = Release;
 		};
+		C7F85515ACBB51728ABD552E /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				GENERATE_INFOPLIST_FILE = YES;
+				MARKETING_VERSION = 0.1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = org.openrep.OpenRepUITests;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_EMIT_LOC_STRINGS = NO;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_TARGET_NAME = OpenRep;
+			};
+			name = Debug;
+		};
+		C99EA779ECDE4E2F2F906441 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				GENERATE_INFOPLIST_FILE = YES;
+				MARKETING_VERSION = 0.1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = org.openrep.OpenRepUITests;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_EMIT_LOC_STRINGS = NO;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_TARGET_NAME = OpenRep;
+			};
+			name = Release;
+		};
 /* End XCBuildConfiguration section */
 
 /* Begin XCConfigurationList section */
@@ -381,6 +482,15 @@
 			buildConfigurations = (
 				F2F5E66339AE2272FE350D14 /* Debug */,
 				30BD709FEAE4F5C9299ED3DA /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		6C7153D06CBF70B878B8479F /* Build configuration list for PBXNativeTarget "OpenRepUITests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				C7F85515ACBB51728ABD552E /* Debug */,
+				C99EA779ECDE4E2F2F906441 /* Release */,
 			);
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Release;

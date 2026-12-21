@@ -17,7 +17,11 @@ struct OpenRepApp: App {
                 .environment(restTimer)
                 .task { await catalog.loadIfNeeded() }
         }
-        .modelContainer(for: AppSchema.models)
+        .modelContainer(for: AppSchema.models, inMemory: DemoData.isRequested) { result in
+            if DemoData.isRequested, case .success(let container) = result {
+                DemoData.insert(into: container.mainContext)
+            }
+        }
     }
 }
 

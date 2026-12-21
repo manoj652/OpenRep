@@ -1,0 +1,40 @@
+# Takes the README screenshots in an iPhone simulator. Run it by hand from the Actions tab,
+# then download the "screenshots" artifact and copy the images to docs/screenshots.
+name: Screenshots
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  capture:
+    runs-on: macos-15
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - name: Start the simulator
+        run: |
+          UDID=$(xcrun simctl list devices available | grep -m1 -E 'iPhone 16 Pro \(' | grep -oE '[0-9A-F-]{36}')
+          echo "UDID=$UDID" >> "$GITHUB_ENV"
+          xcrun simctl bootstatus "$UDID" -b
+          xcrun simctl status_bar "$UDID" override --time 9:41 --batteryState charged --batteryLevel 100 --wifiBars 3 --cellularBars 4
+      - name: Walk through the app
+        run: |
+          set -o pipefail
+          xcodebuild test \
+            -project OpenRep.xcodeproj \
+            -scheme OpenRepScreenshots \
+            -destination "id=$UDID" \
+            -parallel-testing-enabled NO \
+            -resultBundlePath Result.xcresult \
+            CODE_SIGNING_ALLOWED=NO
+      - name: Export the screenshots
+        if: always()
+        run: xcrun xcresulttool export attachments --path Result.xcresult --output-path screenshots
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: screenshots
+          path: screenshots

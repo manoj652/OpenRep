@@ -8,7 +8,20 @@ The exercise library comes from the [MoveKit Open Exercise Database](https://mov
 (exercise metadata by [MoveKit](https://movekit.com), licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)).
 
 > **Status: v0.1, early.** It builds with Xcode 16.4 and its unit tests pass on GitHub's macOS runner.
-> The screens have not been tested by hand on a simulator or iPhone yet, so expect some rough edges.
+> A UI test also walks through the main screens in the iPhone 16 Pro simulator. It has not been tried on a
+> real iPhone yet, so expect some rough edges.
+
+## Screenshots
+
+Taken in the iPhone 16 Pro simulator with sample workouts.
+
+| <img src="docs/screenshots/library.png" width="240" alt="OpenRep: Exercise library"> | <img src="docs/screenshots/filters.png" width="240" alt="OpenRep: Filters"> | <img src="docs/screenshots/exercise-detail.png" width="240" alt="OpenRep: Exercise detail"> |
+|:---:|:---:|:---:|
+| Exercise library | Filters | Exercise detail |
+| <img src="docs/screenshots/exercise-history.png" width="240" alt="OpenRep: Progress per exercise"> | <img src="docs/screenshots/routines.png" width="240" alt="OpenRep: Routines"> | <img src="docs/screenshots/live-workout.png" width="240" alt="OpenRep: Live workout with rest timer"> |
+| Progress per exercise | Routines | Live workout with rest timer |
+| <img src="docs/screenshots/history.png" width="240" alt="OpenRep: History and weekly volume"> | <img src="docs/screenshots/workout-detail.png" width="240" alt="OpenRep: Workout detail"> | <img src="docs/screenshots/settings.png" width="240" alt="OpenRep: Settings"> |
+| History and weekly volume | Workout detail | Settings |
 
 ## Features
 
@@ -69,6 +82,12 @@ xcodebuild test -project OpenRep.xcodeproj -scheme OpenRep \
 Tests cover decoding the MoveKit JSON (including missing and null fields), search and filters,
 unit conversion, 1-rep max estimates and the workout flow (finish, pre-fill from last time).
 
+### Retake the screenshots
+
+Run the **Screenshots** workflow from the repo's Actions tab, download its `screenshots` artifact and copy
+the images to `docs/screenshots`. It runs the `OpenRepScreenshots` scheme, which starts a debug build with
+`-demoData`: sample workouts kept in memory only, so nothing saved on the device is touched.
+
 ## Project layout
 
 ```
@@ -80,6 +99,8 @@ OpenRep/
   Features/      Library, Workout, Routines, History, Settings screens
   Resources/     Asset catalog (app icon, accent colour), optional exercises.json
 OpenRepTests/    Unit tests
+OpenRepUITests/  Walks through the screens and takes the screenshots
+docs/            README screenshots
 scripts/         fetch-exercises.sh
 project.yml      XcodeGen fallback
 ```

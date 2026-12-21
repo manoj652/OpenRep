@@ -37,6 +37,16 @@ targets:
       base:
         PRODUCT_BUNDLE_IDENTIFIER: org.openrep.OpenRepTests
         GENERATE_INFOPLIST_FILE: YES
+  OpenRepUITests:
+    type: bundle.ui-testing
+    platform: iOS
+    sources: [OpenRepUITests]
+    dependencies:
+      - target: OpenRep
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: org.openrep.OpenRepUITests
+        GENERATE_INFOPLIST_FILE: YES
 schemes:
   OpenRep:
     build:
@@ -45,3 +55,10 @@ schemes:
         OpenRepTests: [test]
     test:
       targets: [OpenRepTests]
+  OpenRepScreenshots:
+    build:
+      targets:
+        OpenRep: all
+        OpenRepUITests: [test]
+    test:
+      targets: [OpenRepUITests]
